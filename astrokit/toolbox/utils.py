@@ -72,6 +72,11 @@ def set_mpl_style(
 
     Notes
     -----
+    Registers Times New Roman faces from
+    ``~/.local/share/fonts/TimesNewRoman`` when that directory exists, so
+    ``font="serif"`` and ``font="Times New Roman"`` can use them. Faces
+    already known to Matplotlib are left in place.
+
     Sets inward ticks on four sides, blue/orange-first colors, 0.7 pt axes,
     1.2 pt lines, a white background, 450 dpi exports and TrueType PDF/PS
     fonts. Figure size, panel layout and data-specific colors are set per plot.
@@ -84,6 +89,7 @@ def set_mpl_style(
     >>> ak.set_mpl_style()
     >>> ak.set_mpl_style(label_size=16, rc={"lines.linewidth": 1.5})
     """
+    _register_times_new_roman()
     params = {
         "font.family": font,
         "font.serif": ["Times New Roman", "STIXGeneral", "DejaVu Serif"],
@@ -134,6 +140,23 @@ def set_mpl_style(
     if rc is not None:
         params.update(rc)
     mpl.rcParams.update(mpl.RcParams(params))
+
+
+def _register_times_new_roman():
+    """Register user-installed Times New Roman faces with Matplotlib."""
+    from matplotlib import font_manager
+
+    font_dir = Path.home() / ".local" / "share" / "fonts" / "TimesNewRoman"
+    if not font_dir.is_dir():
+        return
+    known = {Path(font.fname).resolve() for font in font_manager.fontManager.ttflist}
+    for path_font in sorted(font_dir.glob("*.ttf")):
+        resolved = path_font.resolve()
+        if resolved in known:
+            continue
+        font_manager.fontManager.addfont(resolved)
+        known.add(resolved)
+
 
 def show_internet_speed(interval=1):
     """Display real-time internet speed for all network interfaces."""
