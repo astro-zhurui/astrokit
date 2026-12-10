@@ -60,29 +60,29 @@ owned by another user or readable/writable by group or others. It always
 verifies TLS certificates, never logs credentials, and never retries a send
 automatically. No credentials belong in scripts, templates, or version control.
 
-Use a built-in template and optionally attach a small result file:
+Send a notification with a custom body or the single built-in template, and
+optionally attach a small result file:
 
 ```python
 ak.send_email(
-    "you@example.org", "处理完成",
-    template="completed",
-    context={"task": "Catalogue matching", "details": "42 sources processed."},
+    "you@example.org",
+    "处理完成",
+    "任务已完成：Catalogue matching\n已处理 42 个源。",
     attachments="summary.txt",
 )
 
 ak.send_email(
-    ["one@example.org", "two@example.org"], "任务失败",
-    template="failed",
-    context={"task": "Catalogue matching", "error": "Input file missing."},
+    ["one@example.org", "two@example.org"],
+    "任务提醒",
 )
 ```
 
-Templates and the shared HTML layout are in `astrokit/toolbox/email_templates.py`.
-`notification` is the default; `completed` needs `task` and `details`; `failed`
-needs `task` and `error`. Alternatively, set `template` to a UTF-8 text file
-containing `$name` placeholders, with values supplied by `context`. Use `$$`
-for a literal dollar sign. Passing `body` uses that literal text instead of a
-template. HTML special characters in all body text are escaped automatically.
+The built-in `notification` template and shared HTML layout are in
+`astrokit/toolbox/email_templates.py`. Passing `body` uses that literal text
+instead of the template. Alternatively, set `template` to a UTF-8 text file
+containing `$name` placeholders, with values supplied by `context` (use `$$`
+for a literal dollar sign). HTML special characters in all body text are
+escaped automatically.
 
 `attachments` accepts one path or an iterable of paths. The default timeout is
 30 seconds per network operation and can be changed with `timeout=60`.

@@ -65,15 +65,18 @@ class EmailTests(unittest.TestCase):
         self.assertTrue(tls.check_hostname)
         self.assertEqual(tls.verify_mode, ssl.CERT_REQUIRED)
 
-    def test_default_and_builtin_templates(self):
+    def test_default_builtin_template_and_subject_prefix(self):
         mail.send_email("target@example.org")
-        self.assertIn("notification step", self.message().get_body(("plain",)).get_content())
-        mail.send_email("target@example.org", "[astrokit] Finished", template="completed",
-                        context={"task": "sample", "details": "42 sources"})
-        self.assertEqual(self.message()["Subject"], "[astrokit] Finished")
-        self.assertIn("42 sources", self.message().get_body(("plain",)).get_content())
-        mail.send_email("target@example.org", template="failed", context={"task": "x", "error": "test"})
-        self.assertIn("Task failed: x", self.message().get_body(("plain",)).get_content())
+        message = self.message()
+        self.assertEqual(message["Subject"], "[astrokit] Notification")
+        self.assertIn("notification step", message.get_body(("plain",)).get_content())
+        html = message.get_body(("html",)).get_content()
+        self.assertIn("Automated Notification", html)
+        mail.send_email("target@example.org", "[astrokit] Finished", "42 sources")
+        finished = self.message()
+        self.assertEqual(finished["Subject"], "[astrokit] Finished")
+        self.assertIn("42 sources", finished.get_body(("plain",)).get_content())
+        self.assertIn(">Finished</h1>", finished.get_body(("html",)).get_content())
 
     def test_custom_template_attachment_and_unique_recipients(self):
         template = self.home / "body.txt"
@@ -123,8 +126,10 @@ class EmailTests(unittest.TestCase):
                 mail.send_email(recipient)
         with self.assertRaises(ValueError):
             mail.send_email("target@example.org", "title\nBcc: x@example.org")
+        missing_var_template = self.home / "needs_var.txt"
+        missing_var_template.write_text("Task: $task", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "missing context"):
-            mail.send_email("target@example.org", template="completed")
+            mail.send_email("target@example.org", template=missing_var_template)
         self.settings["email"]["security"] = "none"
         self.save_config()
         with self.assertRaises(ValueError):

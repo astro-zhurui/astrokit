@@ -38,7 +38,7 @@ def send_email(to, subject="Notification", body=None, *, template="notification"
 
     ``to`` is an email address or iterable of addresses. ``body`` is literal
     plain text, also safely escaped into the HTML version. Alternatively, use
-    a built-in template (notification/completed/failed) or a UTF-8 text file
+    the built-in ``notification`` template or a UTF-8 text file
     with ``$name`` placeholders and a ``context`` mapping. ``attachments`` is
     a path or iterable of paths. Subjects always start with ``[astrokit]``.
 
