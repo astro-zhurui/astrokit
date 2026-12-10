@@ -345,8 +345,9 @@ def fits2df(path_fits, columns=None, n_rows=None, hdu_name=None):
     Returns
     -------
     pandas.DataFrame
-        Native-endian values with decoded strings. Undefined logical values
-        become pandas.NA. FITS units are not retained or converted.
+        Native-endian values with decoded strings. Undefined logical and
+        integer values become pandas.NA with full integer precision. FITS
+        units are not retained or converted.
     """
     with fits.open(path_fits, memmap=False, character_as_bytes=False) as hdul:
         if hdu_name is None:
@@ -365,6 +366,7 @@ def fits2df(path_fits, columns=None, n_rows=None, hdu_name=None):
         if missing:
             raise KeyError(f"Unknown column(s): {missing}")
         table = Table()
+        integer_masks = {}
         for name in names:
             column = hdu.columns[name]
             if str(column.format).endswith("L"):
@@ -374,7 +376,17 @@ def fits2df(path_fits, columns=None, n_rows=None, hdu_name=None):
                 continue
             values = hdu.data[name][:n_rows]
             if column.null is not None:
-                table[name] = MaskedColumn(values, mask=values == column.null)
+                mask = values == column.null
+                if (
+                    values.ndim == 1
+                    and values.dtype.kind in "iu"
+                    and mask.any()
+                ):
+                    # Apply TNULL after converting the unmasked integers.
+                    integer_masks[name] = mask
+                    table[name] = values
+                else:
+                    table[name] = MaskedColumn(values, mask=mask)
             elif values.dtype.kind in "fc":
                 table[name] = MaskedColumn(values, mask=np.isnan(values))
             elif values.dtype.kind in "SU":
@@ -383,6 +395,8 @@ def fits2df(path_fits, columns=None, n_rows=None, hdu_name=None):
             else:
                 table[name] = values
         df = table.to_pandas()
+        for name, mask in integer_masks.items():
+            df[name] = pd.arrays.IntegerArray(df[name].to_numpy(), mask)
         for name in names:
             if str(hdu.columns[name].format).endswith("L") and np.any(table[name].mask):
                 df[name] = pd.array(df[name], dtype="boolean")

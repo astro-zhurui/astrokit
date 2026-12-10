@@ -60,6 +60,19 @@ class FitsReaderTests(unittest.TestCase):
                 self.assertEqual(df.flag.iloc[:2].tolist(), [True, False])
                 self.assertTrue(pd.isna(df.flag.iloc[2]) and pd.isna(df['count'].iloc[1]))
 
+    def test_nullable_int64_preserves_large_ids(self):
+        path = self.root / 'nullable_ids.fits'
+        ids = [48422669997048221, -99, 48422669997048224, 2**60 + 1]
+        fits.BinTableHDU.from_columns([
+            fits.Column(name='id', format='K', null=-99, array=ids),
+        ]).writeto(path)
+
+        expected = pd.Series(
+            [ids[0], pd.NA, ids[2], ids[3]], name='id', dtype='Int64'
+        )
+        pd.testing.assert_series_equal(fits2df(path)['id'], expected)
+        self.assertEqual(fits2df(path, n_rows=1)['id'].tolist(), ids[:1])
+
     def test_columns_rows_and_extension(self):
         path = self.root / 'sources.fits'
         make_table(path)
