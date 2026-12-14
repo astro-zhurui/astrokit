@@ -31,7 +31,8 @@ ak.send_email("you@example.org", "任务完成", "数据处理已完成，共得
 
 The subject automatically becomes `[astrokit] 任务完成`. Each email includes
 plain-text and HTML versions with astrokit branding, the host, program name,
-and timestamp. The call waits for SMTP acceptance and returns the Message-ID;
+and Beijing time (`UTC+8`, `+0800`) timestamp (the RFC 2822 `Date` header also
+uses `+0800`). The call waits for SMTP acceptance and returns the Message-ID;
 acceptance does not confirm delivery to the recipient's inbox.
 
 Each user configures their own `~/.astrokit_config.yaml`. Add this section to

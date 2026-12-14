@@ -1,4 +1,5 @@
 """Bounded email checks: SMTP is mocked; these tests never send mail."""
+from datetime import datetime, timezone
 from email import policy
 from email.parser import BytesParser
 import importlib
@@ -12,6 +13,7 @@ from unittest.mock import MagicMock, patch
 import yaml
 
 mail = importlib.import_module("astrokit.toolbox.email")
+templates = importlib.import_module("astrokit.toolbox.email_templates")
 
 
 class EmailTests(unittest.TestCase):
@@ -55,10 +57,14 @@ class EmailTests(unittest.TestCase):
         self.assertEqual(message["From"].addresses[0].addr_spec, "sender@example.org")
         self.assertEqual(self.client.sendmail.call_args.args[:2],
                          ("sender@example.org", ["target@example.org"]))
-        self.assertIn("Literal $x {y} <script> & 中文", message.get_body(("plain",)).get_content())
+        plain = message.get_body(("plain",)).get_content()
+        self.assertIn("Literal $x {y} <script> & 中文", plain)
+        self.assertIn("+0800", plain)
         html = message.get_body(("html",)).get_content()
         self.assertIn("&lt;script&gt; &amp; 中文", html)
+        self.assertIn("+0800", html)
         self.assertNotIn("<script>", html)
+        self.assertTrue(message["Date"].endswith("+0800"))
         self.assertNotIn(self.settings["email"]["password"], message.as_string())
         self.assertEqual(message["Auto-Submitted"], "auto-generated")
         tls = self.smtp.call_args.kwargs["context"]
@@ -77,6 +83,28 @@ class EmailTests(unittest.TestCase):
         self.assertEqual(finished["Subject"], "[astrokit] Finished")
         self.assertIn("42 sources", finished.get_body(("plain",)).get_content())
         self.assertIn(">Finished</h1>", finished.get_body(("html",)).get_content())
+
+    def test_timestamps_use_beijing_time(self):
+        class FixedUTCNow(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                utc_now = datetime(2026, 12, 14, 5, 30, 0, tzinfo=timezone.utc)
+                if tz is None:
+                    return utc_now.replace(tzinfo=None)
+                return utc_now.astimezone(tz)
+
+        with (
+            patch.object(mail, "datetime", FixedUTCNow),
+            patch.object(templates, "datetime", FixedUTCNow),
+        ):
+            mail.send_email("target@example.org", "时区测试", "Check time")
+
+        message = self.message()
+        plain = message.get_body(("plain",)).get_content()
+        html = message.get_body(("html",)).get_content()
+        self.assertIn("Time    : 2026-12-14 13:30:00 +0800", plain)
+        self.assertIn("2026-12-14 13:30:00 +0800", html)
+        self.assertEqual(message["Date"], "Mon, 14 Dec 2026 13:30:00 +0800")
 
     def test_custom_template_attachment_and_unique_recipients(self):
         template = self.home / "body.txt"

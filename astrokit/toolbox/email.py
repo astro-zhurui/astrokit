@@ -17,7 +17,7 @@ from time import perf_counter
 from loguru import logger
 import yaml
 
-from .email_templates import render_email
+from .email_templates import BEIJING_TZ, render_email
 
 __all__ = ["send_email", "EmailSendError"]
 
@@ -98,7 +98,7 @@ def send_email(to, subject="Notification", body=None, *, template="notification"
     message["From"] = Address(config.get("display_name", "astrokit"), addr_spec=sender)
     message["To"] = ", ".join(recipients)
     message["Subject"] = title
-    message["Date"] = format_datetime(datetime.now().astimezone())
+    message["Date"] = format_datetime(datetime.now(BEIJING_TZ))
     message["Message-ID"] = make_msgid(domain=sender.rsplit("@", 1)[1])
     message["Auto-Submitted"] = "auto-generated"
     message["X-Mailer"] = "astrokit"

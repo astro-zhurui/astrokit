@@ -1,5 +1,5 @@
 """Editable astrokit notification mail layout; no account info here."""
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 import socket
@@ -7,6 +7,8 @@ from string import Template
 import sys
 
 __all__ = []
+
+BEIJING_TZ = timezone(timedelta(hours=8))
 
 # Single built-in notification template; literal body text is never expanded.
 TEMPLATES = {
@@ -121,7 +123,7 @@ def render_email(subject, body=None, *, template="notification", context=None):
 
     host = socket.gethostname()
     program = Path(sys.argv[0]).name or "Python"
-    timestamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S %z")
+    timestamp = datetime.now(BEIJING_TZ).strftime("%Y-%m-%d %H:%M:%S %z")
     first_line = next((s.strip() for s in body.splitlines() if s.strip()), "")
     preheader = " ".join(first_line.split())[:110] or title
 
