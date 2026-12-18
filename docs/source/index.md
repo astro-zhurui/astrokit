@@ -17,12 +17,11 @@ It provides:
 3. **A collection of useful functions** developed for and inspired by my own research.
 4. More features and documents are on the way!
 
-🌟 Current Version (BETA): **0.1.0**
+🌟 Current Version (BETA): **0.1.1**
 
 ⚠️ **AstroKit is currently under development.**<br>
 Please use it with caution.
-Feedback and suggestions are very welcome — feel free to contact me at zhurui675@gmail.com.
-The first stable release (version 1.0.0) will be available soon (expected in late 2025).
+Feedback and suggestions are very welcome. Feel free to contact me at zhurui@nao.cas.cn.
 
 ```{toctree}
 :maxdepth: 3

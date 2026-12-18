@@ -6,7 +6,6 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.patheffects as PathEffects
 from pathlib import Path
-import importlib
 
 from io import BytesIO
 from PIL import Image, ImageOps
@@ -224,11 +223,9 @@ class XinglongObservation:
         safe_margin : float
             距离观测边界的安全余量, 单位min
         """
-        dir_data = importlib.util.find_spec(
-            'astrokit.data_center'
-            ).submodule_search_locations[0]
-        
-        path = Path(dir_data) / 'observation' / 'xinglong_safe_boundary.csv'
+        from astrokit import DIR_datasets
+
+        path = DIR_datasets / 'observation' / 'xinglong_safe_boundary.csv'
         points_data = pd.read_csv(path, names=['DEC', 'dSID'])
 
         lower_bound = points_data.query("DEC < 89.2 and dSID <= 0")

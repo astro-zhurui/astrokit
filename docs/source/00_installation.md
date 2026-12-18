@@ -12,15 +12,15 @@ create a new file named `.astrokit_config.yaml` in your home directory. Here is 
 ```yaml
 # software directory
 PATH_SEX:  # SExtractor program file directory
-  /opt/homebrew/Cellar/sextractor/2.28.0/share/sextractor
+  /path/to/sextractor/share/sextractor
 PATH_EAZY:  # EAZY program file directory
-  /Users/rui/Applications/eazy-photoz
+  /path/to/eazy-photoz
 
 # Quick Directory
 DIR_DOWNLOAD:  # Default save file path
-  /Users/rui/Downloads
+  ~/Downloads
 DIR_DATA:  # local data root directory. Astrokit will search datasets in this directory
-  /Users/rui/Data
+  /path/to/data
 ```
 
 - step 3: **Enjoy it!**<br>
@@ -50,7 +50,7 @@ mkdir opt
 Then, add this in your shell configuration file (e.g. `~/.zshrc` or `~/.bashrc`):
 ```bash
 # Applications
-export PATH="/home/rui/opt:$PATH"
+export PATH="$HOME/opt:$PATH"
 ```
 Finally, restart your terminal or run `source ~/.zshrc` to make the changes take effect.
 
@@ -77,7 +77,7 @@ chmod +x stilts
 
 Then, adding following content to environment variable
 ```bash
-export PATH="/home/rui/opt/topcat:$PATH"
+export PATH="$HOME/opt/topcat:$PATH"
 ```
 
 - Test TOPCAT and STILTS installation:

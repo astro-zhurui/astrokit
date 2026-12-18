@@ -1,5 +1,5 @@
 __author__ = 'Rui Zhu'
-__email__ = 'zhurui675@gmail.com'
+__email__ = 'zhurui@nao.cas.cn'
 
 __version__ = '0.1.1'
 
@@ -21,7 +21,7 @@ if not PATH_config.exists():
     warning_msg = (
         f"\n[astrokit] Configuration file not found at {PATH_config}."
         "\n[astrokit] Please create a configuration file named '.astrokit_config.yaml' in the home directory."
-        "\n[astrokit] You can follow the template provided in 'config_template.yaml'."
+        "\n[astrokit] You can follow the template provided in '.astrokit_config_template.yaml'."
     )
     raise FileNotFoundError(warning_msg)
 else:

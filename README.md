@@ -9,12 +9,11 @@
 
 ![logo](./logo/AstroKit.webp)
 
-🌟 Current Version (BETA): **0.1.0**
+🌟 Current Version (BETA): **0.1.1**
 
 ⚠️ **AstroKit is currently under development.**<br>
 Please use it with caution.
-Feedback and suggestions are very welcome — feel free to contact me at zhurui675@gmail.com.
-The first stable release (version 1.0.0) will be available soon (expected in late 2025).
+Feedback and suggestions are very welcome. Feel free to contact me at zhurui@nao.cas.cn.
 
 
 ## 🏁 Quick Start
@@ -37,15 +36,15 @@ create a new file named `.astrokit_config.yaml` in your home directory. Here is 
 ```yaml
 # software directory
 PATH_SEX:  # SExtractor program file directory
-  /opt/homebrew/Cellar/sextractor/2.28.0/share/sextractor
+  /path/to/sextractor/share/sextractor
 PATH_EAZY:  # EAZY program file directory
-  /Users/rui/Applications/eazy-photoz
+  /path/to/eazy-photoz
 
 # Quick Directory
 DIR_DOWNLOAD:  # Default save file path
-  /Users/rui/Downloads
+  ~/Downloads
 DIR_DATA:  # local data root directory. Astrokit will search datasets in this directory
-  /Users/rui/Data
+  /path/to/data
 ```
 
 - step 3: **Enjoy it!**<br>
@@ -53,7 +52,7 @@ DIR_DATA:  # local data root directory. Astrokit will search datasets in this di
 import astrokit as ak
 ```
 
-🔔 Tip: Because a lot of dependencies are required, it is recommended to use [Miniconda](https://docs.conda.io/en/latest/miniconda.html) to create a new environment and install AstroKit in it. All required packages are listed in the `requirement.txt` file.
+🔔 Tip: Because a lot of dependencies are required, it is recommended to use [Miniconda](https://docs.conda.io/en/latest/miniconda.html) to create a new environment and install AstroKit in it. All required packages are listed in the `requirements.txt` file.
 
 ```bash
 # Create a new conda environment

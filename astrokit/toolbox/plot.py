@@ -126,8 +126,8 @@ def add_text(ax, text, fontsize=20, frameon=False, loc='upper right', **kwargs):
     return None
 
 
-def savefig(fname='unname.png', 
-            dir_save=Path("/Users/rui/Downloads/"), 
+def savefig(fname='unname.png',
+            dir_save=None,
             dpi=300, bbox_inches="tight", both=False, **kwargs):
     """
     save the figure to the path_dir
@@ -137,14 +137,19 @@ def savefig(fname='unname.png',
     fname : str or pathlib.Path
         the name of the figure. The suffix sets the file format.
     dir_save : str or pathlib.Path, optional
-        the path to save the figure. The default is Path("/Users/rui/Downloads/").
+        the path to save the figure. Defaults to ``CONFIG['DIR_DOWNLOAD']``
+        when configured, otherwise the current working directory.
     both : bool, optional
         If True, write both a png and a pdf, using the stem of ``fname``.
         If False, save only the format given by ``fname``. The default is False.
 
     """
-    if isinstance(dir_save, str):
-        path = Path(dir_save)
+    if dir_save is None:
+        from astrokit import CONFIG
+        configured = CONFIG.get("DIR_DOWNLOAD") if isinstance(CONFIG, dict) else None
+        path = Path(configured).expanduser() if configured else Path.cwd()
+    elif isinstance(dir_save, str):
+        path = Path(dir_save).expanduser()
     else:
         path = dir_save
     fname = Path(fname)

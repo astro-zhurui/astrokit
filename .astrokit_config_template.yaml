@@ -5,15 +5,15 @@
 
 # software directory
 PATH_SEX:  # SExtractor program file directory
-  /opt/homebrew/Cellar/sextractor/2.28.0/share/sextractor
+  /path/to/sextractor/share/sextractor
 PATH_EAZY:  # EAZY program file directory
-  /Users/rui/Applications/eazy-photoz
+  /path/to/eazy-photoz
 
 # Quick Directory
 DIR_DOWNLOAD:  # Default save file path
-  /Users/rui/Downloads
+  ~/Downloads
 DIR_DATA:  # Database in this equipment
-  /Users/rui/Data
+  /path/to/data
 
 # Email notifications: each user keeps their own credentials in ~/.astrokit_config.yaml.
 # Run chmod 600 ~/.astrokit_config.yaml before using ak.send_email().

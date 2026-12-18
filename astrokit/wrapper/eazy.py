@@ -35,7 +35,7 @@ class EazyOutput:
     集中管理EAZY的输出文件
     
     Note: 
-    - 代码参考: /Users/rui/Applications/eazy-photoz/inputs/read_eazy_binaries.py
+    - 代码参考: eazy-photoz/inputs/read_eazy_binaries.py
     """
     def __init__(self, dir_output):
         self.dir_output = Path(dir_output)

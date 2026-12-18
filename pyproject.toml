@@ -4,9 +4,9 @@ build-backend = "hatchling.build"
 
 [project]
 name = "astrokit"
-version = "0.1.0"
+version = "0.1.1"
 authors = [
-    {name="Rui Zhu", email="zhurui675@gmail.com" },
+    {name="Rui Zhu", email="zhurui@nao.cas.cn" },
 ]
 requires-python = ">=3.12"
 readme = "README.md"

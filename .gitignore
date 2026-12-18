@@ -1,4 +1,13 @@
 /astrokit/datasets/data/dustmaps/
 __pycache__/
+*.py[cod]
+.DS_Store
 .astrokit_config
 .astrokit_config.yaml
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+docs/build/
+dev/
+demo/data/example_data_*/
