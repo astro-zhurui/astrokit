@@ -10,6 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 import astrokit as ak
+from astrokit.observation.iraf_partner import IRAFPartner
 from astrokit.observation.obstools import XinglongObservation
 from astrokit.toolbox.plot import savefig
 
@@ -40,6 +41,11 @@ class SavefigAndObstoolsTests(unittest.TestCase):
         lower, upper = XinglongObservation().cal_dSID_bound(dec=40.0, show=False)
         self.assertLess(lower, 0.0)
         self.assertGreater(upper, 0.0)
+
+    def test_iraf_partner_ut2bj_uses_stdlib_utc8(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            partner = IRAFPartner(tmp, tmp)
+            self.assertEqual(partner.ut2bj("2026-12-18T02:00:00"), "2026-12-18 10:00:00")
 
     def test_version_matches_pyproject(self):
         pyproject = Path(__file__).resolve().parents[1] / "pyproject.toml"

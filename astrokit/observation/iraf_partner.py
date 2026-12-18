@@ -1,8 +1,7 @@
+from datetime import timedelta, timezone
 from pathlib import Path
 import shutil
 from astropy.io import fits
-
-import pytz
 from astropy.time import Time
 
 import pandas as pd
@@ -47,11 +46,9 @@ class IRAFPartner:
         """
         Convert UT time to Beijing time
         """
-        ut_time = Time(ut_time, format='isot', scale='utc')
-        ut_time = ut_time.to_datetime()
-        ut_time = pytz.utc.localize(ut_time)
-        bj_time = ut_time.astimezone(pytz.timezone('Asia/Shanghai'))
-        return bj_time.strftime('%Y-%m-%d %H:%M:%S')
+        bj_tz = timezone(timedelta(hours=8))
+        dt = Time(ut_time, format='isot', scale='utc').to_datetime(timezone=timezone.utc)
+        return dt.astimezone(bj_tz).strftime('%Y-%m-%d %H:%M:%S')
     
     def find_file(self, name, file_type):
         for file in self.orig_files:
