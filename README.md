@@ -7,7 +7,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15321579.svg)](https://doi.org/10.5281/zenodo.15321579)
 
 
-![logo](./logo/AstroKit.webp)
+![AstroKit logo](./logo/AstroKit_v1.webp)
 
 🌟 Current Version (BETA): **0.1.1**
 

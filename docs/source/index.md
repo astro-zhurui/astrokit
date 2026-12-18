@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](../../LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15321579.svg)](https://doi.org/10.5281/zenodo.15321579)
 
-![logo](../../logo/AstroKit.webp)
+![AstroKit logo](../../logo/AstroKit_v1.webp)
 Welcome to **AstroKit** documentation!
 
 **AstroKit** is a Python package for astronomical data analysis (hodgepodge 😁), developed by [Rui Zhu](https://github.com/astro-zhurui). 
